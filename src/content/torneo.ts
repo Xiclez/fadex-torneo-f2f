@@ -33,7 +33,7 @@ export const currency = "mxn";
 
 /** Una inscripción = un integrante. Pago por pareja = 2 inscripciones. */
 export const inscripcion = {
-  price: 10, // pesos por integrante · TODO: TEMPORAL para validar en producción, regresar a 200
+  price: 200, // pesos por integrante
   capacity: 8, // lugares (integrantes), no parejas
   /** Stripe exige ≥30 min de vida a la sesión; el lugar queda apartado un poco más. */
   checkoutMinutes: 30,
