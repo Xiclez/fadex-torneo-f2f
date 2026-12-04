@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { connection } from "next/server";
 import { ArrowDown, Disc3 } from "lucide-react";
-import { brand, formatPrice, inscripcion, reglas, torneo } from "@/content/torneo";
+import { brand, currency, formatPrice, inscripcion, reglas, site, torneo } from "@/content/torneo";
 import { CupoPill, CupoProvider } from "@/components/cupo";
 import { CupoSection } from "@/components/cupo-section";
 import { F2FShader } from "@/components/f2f-shader";
@@ -19,6 +19,28 @@ async function initialCupo(): Promise<Cupo> {
   }
 }
 
+/** Datos estructurados (schema.org Event) para buscadores. */
+const jsonLd = (left: number) => ({
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: site.title,
+  description: site.description,
+  startDate: torneo.startsAt,
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  image: [new URL(site.ogImage, site.url).toString()],
+  location: { "@type": "Place", name: torneo.city, address: { "@type": "PostalAddress", addressLocality: torneo.city, addressRegion: "Chihuahua", addressCountry: "MX" } },
+  organizer: { "@type": "Organization", name: "Fadex Labs", url: site.url },
+  offers: {
+    "@type": "Offer",
+    name: "Inscripción por integrante",
+    price: inscripcion.price,
+    priceCurrency: currency.toUpperCase(),
+    url: `${site.url}/#registro`,
+    availability: left > 0 ? "https://schema.org/LimitedAvailability" : "https://schema.org/SoldOut",
+  },
+});
+
 /** Logo oficial: archivo original sin modificar, sobre una placa de su mismo color de fondo y con área de seguridad. */
 function Logo({ size, priority = false, className = "" }: { size: number; priority?: boolean; className?: string }) {
   return (
@@ -34,6 +56,7 @@ export default async function Home() {
 
   return (
     <CupoProvider initial={initial}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(initial.left)).replace(/</g, "\\u003c") }} />
       {/* Navegación */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-void/70 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-8">

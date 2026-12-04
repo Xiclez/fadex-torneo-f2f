@@ -4,14 +4,7 @@
  * Marcado con `// TODO` lo que aún no está confirmado (ver ref docs/Torneo DJs F2F - Resumen.pdf).
  */
 
-export const site = {
-  name: "Torneo F2F · Fadex Labs",
-  // `||` y no `??`: en Docker/Easypanel el ARG sin valor llega como "" y rompería new URL().
-  // En el servidor SITE_URL se lee en runtime, así que basta con definirla en Environment.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
-  description:
-    "Torneo de DJs en parejas, cara a cara, en Chihuahua. 8 lugares, $5,000 MXN de premio. Inscríbete y paga en línea.",
-};
+
 
 export const torneo = {
   eyebrow: "Fadex Labs presenta",
@@ -22,6 +15,7 @@ export const torneo = {
   prizeNote: "Para el DJ que quede en pie",
   judges: 3,
   startLabel: "Dom 6 dic", // TODO: confirmar fecha y sede del arranque
+  startsAt: "2026-12-06T20:00:00-07:00", // TODO: hora real (datos estructurados para Google)
   facts: [
     { k: "8", v: "DJs" },
     { k: "4", v: "Parejas" },
@@ -42,6 +36,19 @@ export const inscripcion = {
 
 export const formatPrice = (pesos: number) =>
   new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(pesos);
+
+export const site = {
+  name: "Torneo F2F · Fadex Labs",
+  // `||` y no `??`: en Docker/Easypanel el ARG sin valor llega como "" y rompería new URL().
+  // En el servidor SITE_URL se lee en runtime, así que basta con definirla en Environment.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  title: `Torneo de DJs F2F · ${formatPrice(torneo.prize)} de premio`,
+  description: `Torneo de DJs en parejas, cara a cara, en Chihuahua. 8 lugares y ${formatPrice(torneo.prize)} MXN de premio. Inscripción ${formatPrice(inscripcion.price)} por integrante: regístrate y paga en línea.`,
+  /** Imagen para WhatsApp, Facebook, X, iMessage (1200×630, <300 KB). */
+  ogImage: "/og.jpg",
+  ogImageAlt: "Torneo de DJs F2F de Fadex Labs: en parejas, cara a cara, $5,000 de premio",
+  keywords: ["torneo de DJs", "DJ Chihuahua", "batalla de DJs", "F2F", "Fadex Labs", "open decks", "música electrónica Chihuahua"],
+};
 
 export const genres = [
   "House",
