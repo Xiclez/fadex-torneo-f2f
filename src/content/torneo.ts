@@ -33,7 +33,7 @@ export const currency = "mxn";
 
 /** Una inscripción = un integrante. Pago por pareja = 2 inscripciones. */
 export const inscripcion = {
-  price: 200, // pesos por integrante
+  price: 10, // pesos por integrante · TODO: TEMPORAL para validar en producción, regresar a 200
   capacity: 8, // lugares (integrantes), no parejas
   /** Stripe exige ≥30 min de vida a la sesión; el lugar queda apartado un poco más. */
   checkoutMinutes: 30,
@@ -72,7 +72,7 @@ export const reglas = [
   "Sin restricción de género: toca lo que te mueve.",
   "Cada fase es en un venue distinto de Chihuahua.",
   "3 jueces deciden quién avanza en cada duelo.",
-  "La inscripción es por integrante: $200. Si pagan por separado, usen el mismo nombre de equipo.",
+  `La inscripción es por integrante: ${formatPrice(inscripcion.price)}. Si pagan por separado, usen el mismo nombre de equipo.`,
   "Reglas completas, jueces, fechas y sedes te llegan por WhatsApp al inscribirte.", // TODO: publicar reglas al confirmarlas
 ];
 
