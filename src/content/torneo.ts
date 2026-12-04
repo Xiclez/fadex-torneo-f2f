@@ -6,7 +6,9 @@
 
 export const site = {
   name: "Torneo F2F · Fadex Labs",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  // `||` y no `??`: en Docker/Easypanel el ARG sin valor llega como "" y rompería new URL().
+  // En el servidor SITE_URL se lee en runtime, así que basta con definirla en Environment.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   description:
     "Torneo de DJs en parejas, cara a cara, en Chihuahua. 8 lugares, $5,000 MXN de premio. Inscríbete y paga en línea.",
 };
