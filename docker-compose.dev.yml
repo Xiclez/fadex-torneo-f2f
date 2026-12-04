@@ -1,0 +1,39 @@
+# Entorno LOCAL: Postgres (puerto 5433 para no chocar con Trascendental) y opcionalmente Stripe CLI.
+#   npm run db:up          → Postgres en 127.0.0.1:5433
+#   npm run stripe:listen  → webhooks de Stripe (modo TEST) a localhost:3000
+name: torneo-f2f-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: torneo
+      POSTGRES_USER: torneo
+      POSTGRES_PASSWORD: dev
+      TZ: UTC
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U torneo -d torneo"]
+      interval: 3s
+      retries: 20
+
+  stripe:
+    image: stripe/stripe-cli:latest
+    profiles: ["stripe"]
+    environment:
+      STRIPE_API_KEY: ${STRIPE_SECRET_KEY:-}
+    command:
+      - listen
+      - --forward-to
+      - http://host.docker.internal:3000/api/stripe/webhook
+      - --events
+      - checkout.session.completed,checkout.session.expired
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pgdata-dev:

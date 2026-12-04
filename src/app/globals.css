@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de FADEX LABS — Guía de Identidad Visual (ref docs/FADEX_LABS_Guia_de_Identidad_Visual.pdf).
+ * Negro dominante · púrpura acento principal · cian (indicadores, "en vivo") y magenta en dosis mínimas.
+ * Orbitron = títulos, precios, numeración, etiquetas · Montserrat = lectura.
+ */
+@theme {
+  --color-void: #0a0a0f;
+  --color-surface: #121119;
+  --color-surface-2: #1a1724;
+  --color-line: rgb(138 43 255 / 0.22);
+  --color-purple: #8a2bff;
+  --color-lilac: #c9a8ff; /* púrpura aclarado para texto chico sobre negro (contraste AA) */
+  --color-cyan: #00d4ff;
+  --color-magenta: #ff00e6;
+  --color-snow: #f5f5f5;
+  --color-mute: #a7a3b8;
+  --color-danger: #ff5c8a;
+
+  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-snow);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-void);
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-purple);
+  color: var(--color-snow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+/* Etiqueta corta tipo "FADEX LABS PRESENTA" */
+.label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+/* Divisor luminoso fino (elemento gráfico de la guía) */
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-purple) 30%, var(--color-cyan) 70%, transparent);
+  opacity: 0.6;
+}
+
+/* Textura de puntos de baja intensidad */
+.dot-grid {
+  background-image: radial-gradient(rgb(201 168 255 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-snow) 20%, var(--color-lilac) 55%, var(--color-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+.live-dot {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes hold-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.hold-breathe {
+  animation: hold-breathe 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
